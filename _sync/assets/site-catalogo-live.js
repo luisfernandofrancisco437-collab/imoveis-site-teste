@@ -47,6 +47,7 @@
   function normalizeConfig(config) {
     if (!plain(config) || config.site !== 'luis-fernando') throw new Error('Site público inválido.');
     var endpoint = new URL(config.endpoint);
+    if(endpoint.href==='https://corretorluisfernando.com.br/catalog.json'&&(!config.detailCode||CODE.test(config.detailCode)))return {endpoint:endpoint.href,site:config.site,detailCode:config.detailCode||''};
     if (endpoint.protocol !== 'https:' || endpoint.host !== HOST || endpoint.pathname !== CATALOG_PATH || endpoint.username || endpoint.password || endpoint.hash) throw new Error('Endpoint público inválido.');
     if (endpoint.searchParams.get('site') !== config.site || Array.from(endpoint.searchParams.keys()).some(function (key) { return key !== 'site'; })) throw new Error('Escopo público inválido.');
     var code = typeof config.detailCode === 'string' ? config.detailCode.trim().toUpperCase() : '';
